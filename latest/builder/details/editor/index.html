@@ -1,0 +1,4353 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A place for phenix users to call home.">
+      
+      
+        <meta name="author" content="activeshadow and dnkcom">
+      
+      
+      
+        <link rel="prev" href="../drafts/">
+      
+      
+        <link rel="next" href="../checks/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../images/favicon.ico">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>The Editor - phenix documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/style.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="brown">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-editor-details" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="phenix documentation" class="md-header__button md-logo" aria-label="phenix documentation" data-md-component="logo">
+      
+  <img src="../../../images/phenix.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            phenix documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The Editor
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="brown" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="brown" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2c-1.05 0-2.05.16-3 .46 4.06 1.27 7 5.04 7 9.54s-2.94 8.27-7 9.54c.95.3 1.95.46 3 .46a10 10 0 0 0 10-10A10 10 0 0 0 9 2"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sandialabs/sceptre-phenix" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    sandialabs/sceptre-phenix
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="phenix documentation" class="md-nav__button md-logo" aria-label="phenix documentation" data-md-component="logo">
+      
+  <img src="../../../images/phenix.png" alt="logo">
+
+    </a>
+    phenix documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sandialabs/sceptre-phenix" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    sandialabs/sceptre-phenix
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../web-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../vms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../vm-multi-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VM Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../disks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../image/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../jobs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background Jobs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Builder
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Builder
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../drafts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drafts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Editor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templates and Icons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../import-upload-download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import, Upload and Download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../publishing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publishing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../legacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legacy Builder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_4_11_3" id="__nav_4_11_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Details
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_11_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_11_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Details
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drafts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drafts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Editor
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Editor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Header
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Header">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selecting-by-kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting by Kind
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resource-totals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource Totals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#renaming-the-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Renaming the Diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toolbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toolbar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canvas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Canvas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#info-tooltips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Info Tooltips
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#side-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side Columns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nodes-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nodes &amp; Objects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspector
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inspector">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-inspector-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Inspector Header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsing-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collapsing Sections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-nothing-selected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Nothing Selected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing-a-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing a Node
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-kinds-of-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other Kinds of Nodes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#addresses-of-a-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Addresses of a Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fields-that-take-effect-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields That Take Effect at Once
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hiding-descriptions-on-the-canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hiding Descriptions on the Canvas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-icon-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Icon Field
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fields-you-cannot-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields You Cannot Change
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#node-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node Editor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Node Editor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sections-and-the-table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sections and the Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#searching-the-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Searching the Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layers-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers Editor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#focus-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Focus Mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Themes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accessibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accessibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See Also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checks and Preflight
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../palette-and-shortcuts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command Palette and Shortcuts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagrams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../icons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Icons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenarios and Included Topologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templates and Icons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import-upload-download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import, Upload and Download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../publishing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publishing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apps
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Apps
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../apps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../scorch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scorch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../state-of-health/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State of Health
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bridge-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../gre-mesh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRE Mesh
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../netflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../packet-captures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packet Captures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../webshark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebShark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tunneler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tunneler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../vlans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLANs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../health/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Health Checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doctor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Doctor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1">
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix admin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/completion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix completion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/disk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix disk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/doctor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix doctor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix experiment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/healthcheck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix healthcheck
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/image/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix image
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/job/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix job
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/mm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix mm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix ui
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/util/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix util
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/version/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix version
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/vlan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix vlan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/vm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix vm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phenix workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deprecations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deprecations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../minimega/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    minimega
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Header
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Header">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selecting-by-kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting by Kind
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resource-totals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource Totals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#renaming-the-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Renaming the Diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toolbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toolbar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canvas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Canvas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#info-tooltips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Info Tooltips
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#side-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side Columns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nodes-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nodes &amp; Objects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspector
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inspector">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-inspector-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Inspector Header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsing-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collapsing Sections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-nothing-selected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Nothing Selected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing-a-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing a Node
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-kinds-of-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other Kinds of Nodes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#addresses-of-a-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Addresses of a Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fields-that-take-effect-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields That Take Effect at Once
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hiding-descriptions-on-the-canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hiding Descriptions on the Canvas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-icon-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Icon Field
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fields-you-cannot-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields You Cannot Change
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#node-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node Editor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Node Editor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sections-and-the-table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sections and the Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#searching-the-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Searching the Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layers-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers Editor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#focus-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Focus Mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Themes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accessibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accessibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See Also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="the-editor-details">The Editor: Details<a class="headerlink" href="#the-editor-details" title="Permanent link">¶</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>This page goes deeper than the short guide: <a href="../../editor/">The Editor</a>.
+The examples use the Riverside Water draft of the
+<a href="../../tutorial/#the-example-lab">example lab</a>.</p>
+</div>
+<h2 id="header">Header<a class="headerlink" href="#header" title="Permanent link">¶</a></h2>
+<p>The <a href="../../editor/#header">guide</a> lists what the header holds.</p>
+<h3 id="selecting-by-kind">Selecting by Kind<a class="headerlink" href="#selecting-by-kind" title="Permanent link">¶</a></h3>
+<p>Click a count in the header to replace the selection with every item of that
+kind. For example, <code>12 devices</code> selects the 12 devices.</p>
+<ul>
+<li>The networks count selects the networks' switches, because the canvas
+  shows each network as its switch.</li>
+<li>While a device or a switch is at a layer, there's also a layers count. It
+  includes the placeholder layers, and selects each device and switch that's
+  at a layer, whether chosen for the node or matched by its fields (see
+  <a href="../layers/#layers">Layers</a>).</li>
+</ul>
+<p>To select the nodes of one layer, the devices on one network, or the devices
+that use one disk image, use <code>Select nodes on layer</code>,
+<code>Select devices on network</code> or <code>Select devices using image</code> in the
+<a href="../palette-and-shortcuts/#command-palette">command palette</a>.</p>
+<h3 id="resource-totals">Resource Totals<a class="headerlink" href="#resource-totals" title="Permanent link">¶</a></h3>
+<p>The totals add up the vCPUs and memory of each device that phēnix starts, as
+a VM or a container. External devices don't count, but devices from an
+included topology do, because the experiment starts them too. A device with
+no <code>VCPUs</code> or <code>Memory</code>, or with a value that isn't a whole number above 0,
+counts as 1 vCPU and 512 MB, as phēnix starts it.</p>
+<p>When devices are selected, their totals show below, for example
+<code>Selected: 2 vCPUs, 1 GB RAM</code>. To compare the totals with the free resources
+of the cluster, run the <code>Host capacity</code> check of <a href="../checks/#preflight">Preflight</a>.</p>
+<h3 id="renaming-the-diagram">Renaming the Diagram<a class="headerlink" href="#renaming-the-diagram" title="Permanent link">¶</a></h3>
+<p>The steps are in the <a href="../../editor/#header">guide</a>. Moving focus out of the
+field also renames the diagram, and <kbd>Esc</kbd> keeps the old name.
+<code>Undo</code> restores the old name, and the <code>Name</code> field of the
+<a href="#with-nothing-selected">Inspector</a> changes the same name.</p>
+<h2 id="toolbar">Toolbar<a class="headerlink" href="#toolbar" title="Permanent link">¶</a></h2>
+<p>Where to read more about each toolbar button:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>See</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Undo</code>, <code>Redo</code></td>
+<td><a href="../diagrams/#undo-and-redo">Undo and redo</a>, <a href="../drafts/#newer-snapshots">Newer snapshots</a></td>
+</tr>
+<tr>
+<td><code>Copy</code>, <code>Paste</code>, <code>Delete</code></td>
+<td><a href="../diagrams/#copy-paste-duplicate-and-delete">Copy, paste, duplicate and delete</a></td>
+</tr>
+<tr>
+<td><code>Group</code>, <code>Ungroup</code>, <code>Auto-group</code></td>
+<td><a href="../diagrams/#groups">Groups</a>, <a href="../diagrams/#auto-group">Auto-group</a></td>
+</tr>
+<tr>
+<td>Layout menu</td>
+<td><a href="../diagrams/#layouts">Layouts</a></td>
+</tr>
+<tr>
+<td><code>Scenarios</code></td>
+<td><a href="../scenarios/#scenarios">Scenarios</a></td>
+</tr>
+<tr>
+<td><code>Download</code>, <code>Upload</code></td>
+<td><a href="../import-upload-download/">Import, Upload and Download</a></td>
+</tr>
+<tr>
+<td><code>Publish</code></td>
+<td><a href="../publishing/">Publishing</a></td>
+</tr>
+<tr>
+<td><code>Exp</code></td>
+<td><a href="../drafts/#opening-the-experiment">Opening the experiment</a></td>
+</tr>
+<tr>
+<td><code>Draft History</code></td>
+<td><a href="../drafts/#draft-history">Draft History</a></td>
+</tr>
+<tr>
+<td><code>Minimap</code></td>
+<td>Shows or hides the minimap until the next diagram opens (see <a href="#settings">Settings</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>After an undo, a notice says how many newer snapshots your next change will
+remove. In a published diagram, the editing buttons are unavailable. The
+layout menu shows the layout of the draft, or <code>Default</code> when no layout has
+run. The keys in the tooltips of the layout menu and <code>Auto-group</code> run
+<code>Auto layout</code> and <code>Auto-group by network</code> directly, without the menu.</p>
+<h2 id="canvas">Canvas<a class="headerlink" href="#canvas" title="Permanent link">¶</a></h2>
+<ul>
+<li>With <code>Snap to grid</code> on in <a href="#settings">Settings</a>, nodes go to the diagram's
+  grid (see <code>Grid size</code> in <a href="#with-nothing-selected">With Nothing Selected</a>).</li>
+<li><kbd>Shift</kbd> and an arrow key move the selected nodes 10 pixels,
+  ignoring the grid. Builder saves the move as one undo step when you
+  release the key (see <a href="../diagrams/#arranging-by-hand">Arranging by hand</a>).</li>
+<li>After <code>Fit diagram to view</code>, that button becomes <code>Restore previous view</code>.</li>
+<li>Double-click a node to open the <a href="#node-editor">Node Editor</a>, or
+  double-click a line to add a bend.</li>
+</ul>
+<p>A device from an included topology has a dashed border and shows its source
+in place of its type (see <a href="../scenarios/#included-topologies">Included topologies</a>).
+To resize the minimap, drag its top left corner.</p>
+<p>With <code>Show coordinates</code> on in Settings, rulers show X and Y in canvas
+pixels, and a band marks the extent of the selected nodes. For a node in a
+group, <code>Position</code> counts from the group's top left corner, so it won't agree
+with the rulers.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../images/builder/canvas-coordinates.png" data-desc-position="bottom"><img alt="The canvas with Show coordinates on: X and Y rulers, with a band on each ruler at the extent of edge-rtr." src="../../../images/builder/canvas-coordinates.png" width="600"></a></p>
+<p><code>Reset view</code> resets the zoom to your <code>Zoom when a diagram opens</code> setting,
+shows the minimap (unless <code>Show the minimap</code> is off) and both side columns
+at their default sizes, resets the collapsed and opened sections, and
+scrolls the columns to the top. To hide
+the connections on your canvas only, see
+<a href="../diagrams/#hiding-connections">Hiding connections</a>.</p>
+<h3 id="info-tooltips">Info Tooltips<a class="headerlink" href="#info-tooltips" title="Permanent link">¶</a></h3>
+<p>A device's info tooltip shows its description, each interface with its
+address (or <code>DHCP</code>), and its OS type. A switch's shows its network, VLAN
+alias, description and connected devices with their addresses. Descriptions
+are cut to 80 characters, and lists to 8 entries. The tooltip shows when
+you hover over a node or move focus to it, and <kbd>Esc</kbd> closes it.</p>
+<h2 id="side-columns">Side Columns<a class="headerlink" href="#side-columns" title="Permanent link">¶</a></h2>
+<p>Each side column (<code>Nodes &amp; Templates</code> and the Inspector) has a toggle that
+widens it and one that hides it. Drag the splitter beside a column to resize
+it, or double-click the splitter to restore the default width. Selecting
+something on the canvas shows a hidden Inspector.</p>
+<p>In a narrow window, or at a high browser zoom, the columns stack and the page
+scrolls.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../images/builder/narrow-layout.png" data-desc-position="bottom"><img alt="The editor in an 820-pixel window: the header wraps, and the toolbar and Nodes &amp; Templates stack above the canvas and the Inspector." src="../../../images/builder/narrow-layout.png"></a></p>
+<h2 id="nodes-objects">Nodes &amp; Objects<a class="headerlink" href="#nodes-objects" title="Permanent link">¶</a></h2>
+<p>The drawings in <code>Nodes &amp; Objects</code> are <code>Rectangle</code>, <code>Circle</code>, <code>Icon</code> and
+<code>Line</code> (see <a href="../diagrams/#shapes-icons-and-lines">Shapes, icons and lines</a>).
+Builder puts a new node in free space and selects it (see
+<a href="../diagrams/#adding-devices">Adding devices</a>). For the template sections and
+updates of linked templates, see
+<a href="../templates/#templates-in-the-editor">Templates in the editor</a> and
+<a href="../templates/#linked-templates">Linked templates</a>.</p>
+<p>To find a node, use <code>Go to node</code> in the command palette (type <code>@</code>), or
+<code>Go to network</code> (type <code>#</code>) for a network. To rename a node, select it and
+press <kbd>F2</kbd> to jump to its name in the Inspector. <code>Remove network</code>
+in the command palette removes a network and its switches, even a network
+that no switch shows (see
+<a href="../diagrams/#adding-switches-and-networks">Adding switches and networks</a>).</p>
+<h2 id="inspector">Inspector<a class="headerlink" href="#inspector" title="Permanent link">¶</a></h2>
+<p>Hover over a field's label to see its help. For a field of the phēnix spec,
+the help starts with its topology YAML path, such as <code>hardware.vcpus</code>.</p>
+<h3 id="the-inspector-header">The Inspector Header<a class="headerlink" href="#the-inspector-header" title="Permanent link">¶</a></h3>
+<p>With one node selected, the Inspector header names it, for example
+<code>Device edge-rtr</code>, and has three buttons:</p>
+<ul>
+<li><code>Add connection</code> connects a device to a switch without a drag (see
+  <a href="../diagrams/#add-a-connection-without-dragging">Add a connection without dragging</a>).
+  It shows for a device or a switch, but not for a device from an included
+  topology.</li>
+<li><code>Move to group</code> puts the node in a group, or takes it out of its group
+  (see <a href="../diagrams/#groups">Groups</a>).</li>
+<li><code>Open Node Editor</code> (the pencil) opens the <a href="#node-editor">Node Editor</a>.</li>
+</ul>
+<p><code>Add connection</code> and <code>Move to group</code> have no keys until you set some (see
+<a href="../palette-and-shortcuts/#customizing-shortcuts">Customizing shortcuts</a>). A
+published diagram shows only <code>Open Node Editor</code>.</p>
+<h3 id="collapsing-sections">Collapsing Sections<a class="headerlink" href="#collapsing-sections" title="Permanent link">¶</a></h3>
+<p>Groups of fields (such as <code>General</code> or <code>Hardware</code>), lists (such as
+<code>Interfaces</code> or <code>Drives</code>) and each list entry collapse when you click their
+name. A collapsed part that holds a field with an error shows a cross after
+its name, and it expands when you go to that field, or when <code>Apply</code> or
+<code>Save now</code> stops because of the error.</p>
+<p>Sections stay collapsed for the next node until you leave the page. The
+Inspector, the Node Editor and the template editor each keep their own.
+<code>Reset view</code> expands everything.</p>
+<h3 id="with-nothing-selected">With Nothing Selected<a class="headerlink" href="#with-nothing-selected" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../images/builder/inspector-diagram.png" data-desc-position="bottom"><img alt="The Inspector with nothing selected: Name, Description, Icon size, Grid size, Layers, Details, Annotations, Notes and Scenarios of Riverside Water." src="../../../images/builder/inspector-diagram.png" width="352"></a></p>
+<p>The <code>Diagram</code> section has these fields. A published diagram shows them as
+text.</p>
+<ul>
+<li><code>Name</code> and <code>Description</code>, which need <code>Apply</code>.</li>
+<li><code>Template updates</code> shows only when a linked template of the diagram needs
+  attention (see <a href="../templates/#linked-templates">Linked templates</a>).</li>
+<li><code>Icon size</code>: <code>Small</code>, <code>Medium</code> or <code>Large</code> (see
+  <a href="../icons/#icon-size">Icon size</a>). Your own <code>Node icon size</code> setting
+  overrides it on your canvas, but the diagram keeps its size.</li>
+<li><code>Grid size</code>: the spacing of the canvas grid in pixels, a whole number from
+  4 to 200 (16 by default). Nodes go to the grid only while <code>Snap to grid</code> is
+  on in <a href="#settings">Settings</a>.</li>
+<li><code>Layers</code>: the diagram's layers, or a note that it has the 7 placeholder
+  layers (see <a href="../layers/#layers">Layers</a>). When the diagram's layer set has a
+  newer version, <code>Update from layer set</code> copies it in. <code>Edit layers…</code> opens
+  the <a href="#layers-editor">layers editor</a>.</li>
+<li><code>Details</code>: who made and last saved the diagram, and its source file (see
+  <a href="../import-upload-download/#who-made-and-last-saved-a-diagram">Who made and last saved a diagram</a>).</li>
+<li><code>Annotations</code>: for a draft imported from a config, that config's
+  annotations. You can't change them, and publishing doesn't write them (see
+  <a href="../import-upload-download/#what-an-import-keeps">What an import keeps</a>).</li>
+<li><code>Notes</code>: text about the whole diagram. <code>Add note</code> adds a box, and Builder
+  saves a note when you leave its box. To remove a note, empty its box or
+  click its <code>Delete</code> button. Builder JSON and YAML keep the notes, but
+  publishing writes them to no config.</li>
+<li><code>Scenarios</code>: each scenario with its apps and their hosts. <code>Edit scenarios</code>
+  opens the <code>Scenarios</code> dialog (see <a href="../scenarios/#scenarios">Scenarios</a>).</li>
+</ul>
+<p>A diagram holds at most 100 notes of at most 4096 bytes each, in UTF-8.
+Builder won't save a note that's too long, or that holds a control character
+other than a line break or a tab.</p>
+<h3 id="editing-a-node">Editing a Node<a class="headerlink" href="#editing-a-node" title="Permanent link">¶</a></h3>
+<p>The steps are in the <a href="../../editor/#editing-a-node">guide</a>. A device's less
+common fields, such as <code>miniccc commands</code>, <code>Injections</code>, <code>Labels</code> and
+<code>Annotations</code>, are under <code>More settings</code>, which you click to open. Under
+<code>Layer</code>, a device with no chosen layer can be at the layer that its fields
+match (see <a href="../layers/#layers">Layers</a>), and <code>Use matched layer</code> removes the
+chosen layer. For colors, see <a href="../diagrams/#colors">Colors</a>.</p>
+<p>An empty optional field shows the value that phēnix uses, for example
+<code>Default (kvm)</code> for <code>VM type</code>. <code>Default</code> empties an optional field, or gives
+a required field its default value.</p>
+<p>Some fields don't accept every value:</p>
+<ul>
+<li>A list of choices that holds a value that isn't one of them, as in an
+  uploaded topology, shows the value with <code>(not one of the choices)</code> and a
+  warning.</li>
+<li>A field for a whole number shows an error for text, or for a number such
+  as 1.5 or 1e3.</li>
+<li><code>Memory</code> and <code>VCPUs</code> can hold template text, such as <code>{{ .Memory }}</code>,
+  until you type a number.</li>
+</ul>
+<p>When the diagram changes while you edit, the Inspector keeps your unapplied
+changes. Builder also saves them when you leave, publish or download the
+draft (see <a href="../drafts/#automatic-snapshots">Automatic snapshots</a>).</p>
+<p>The fields come from the phēnix server. When the server can't send them, the
+Inspector says so and shows the fields built into Builder, which may differ
+from what this server accepts (see <a href="../administration/#permissions">Permissions</a>).</p>
+<h3 id="other-kinds-of-nodes">Other Kinds of Nodes<a class="headerlink" href="#other-kinds-of-nodes" title="Permanent link">¶</a></h3>
+<ul>
+<li>A switch is one network. Its fields are the network's <code>Name</code>,
+  <code>VLAN alias</code>, <code>Subnet</code>, <code>Gateway</code> and <code>Description</code>, plus its look,
+  <code>Layer</code>, <code>Addresses</code> and <code>Position</code> (see
+  <a href="../diagrams/#adding-switches-and-networks">Adding switches and networks</a>
+  and <a href="#addresses-of-a-network">Addresses of a Network</a>).</li>
+<li>A connection's <code>Label</code> is the name of its network by default.</li>
+<li>For notes, groups and drawings, see <a href="../diagrams/#notes">Notes</a>,
+  <a href="../diagrams/#groups">Groups</a> and
+  <a href="../diagrams/#shapes-icons-and-lines">Shapes, icons and lines</a>.</li>
+</ul>
+<h3 id="addresses-of-a-network">Addresses of a Network<a class="headerlink" href="#addresses-of-a-network" title="Permanent link">¶</a></h3>
+<p>A switch's <code>Subnet</code> is the IPv4 network, for example <code>10.10.20.0/24</code>, and its
+<code>Gateway</code> is the IPv4 address of the router on the network, which must be in
+the subnet. Publishing doesn't write either of them to the topology.</p>
+<p><code>Assign addresses</code>, under <code>Addresses</code>, gives each static interface on the
+network that has no address the next free address of the subnet, as one
+<code>Undo</code> step. It uses the applied <code>Subnet</code>, and is unavailable while the
+network has none. <code>Assign addresses</code> in the command palette does the same
+for a network that you choose. For how Builder picks addresses and gateways,
+see <a href="../diagrams/#subnets-and-addresses">Subnets and addresses</a>.</p>
+<h3 id="fields-that-take-effect-at-once">Fields That Take Effect at Once<a class="headerlink" href="#fields-that-take-effect-at-once" title="Permanent link">¶</a></h3>
+<p>These fields change how a node or a connection looks, so they apply without
+<code>Apply</code>, each as one <code>Undo</code> step:</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device</td>
+<td><code>Icon</code>, <code>Icon size</code>, <code>Outline Color</code>, <code>Fill Color</code></td>
+</tr>
+<tr>
+<td>Switch</td>
+<td><code>Edge Color</code>, <code>Line style</code>, <code>Outline Color</code>, <code>Fill Color</code>, <code>Icon size</code></td>
+</tr>
+<tr>
+<td>Group</td>
+<td><code>Color</code>, <code>Border pattern</code>, <code>Icon</code>, <code>Icon size</code></td>
+</tr>
+<tr>
+<td>Note</td>
+<td><code>Color</code></td>
+</tr>
+<tr>
+<td>Rectangle or circle</td>
+<td><code>Fill Color</code>, <code>Outline Color</code>, <code>Border pattern</code></td>
+</tr>
+<tr>
+<td>Icon</td>
+<td><code>Icon</code></td>
+</tr>
+<tr>
+<td>Line</td>
+<td><code>Label</code>, <code>Color</code>, <code>Line style</code></td>
+</tr>
+<tr>
+<td>Connection</td>
+<td><code>Label</code>, <code>Color</code>, <code>Line style</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Layer</code>, <code>Show description on the canvas</code>, and adding, disconnecting or
+removing a connection point also take effect at once. A text field such as
+<code>Label</code> takes effect when you press <kbd>Enter</kbd> or leave the field. In
+the template editor, these fields change the template at once, and <code>Save</code>
+saves the template.</p>
+<h3 id="hiding-descriptions-on-the-canvas">Hiding Descriptions on the Canvas<a class="headerlink" href="#hiding-descriptions-on-the-canvas" title="Permanent link">¶</a></h3>
+<p>A device and a group show their <code>Description</code> on the canvas. To hide it for
+one node, click the eye button (<code>Show description on the canvas</code>) beside
+<code>Description</code>. The template editor and the Node Editor have the same button,
+and the diagram keeps the choice. The node keeps its description, and the
+info tooltip still shows it. PNG, SVG and draw.io downloads don't show it,
+but <code>Publish</code> and the checks aren't affected.</p>
+<p>To hide the descriptions of all nodes on your canvas, turn off
+<code>Show node descriptions</code> in <a href="#settings">Settings</a>, or choose
+<code>Hide node descriptions</code> in the command palette.</p>
+<h3 id="the-icon-field">The Icon Field<a class="headerlink" href="#the-icon-field" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../images/builder/icon-menu.png" data-desc-position="bottom"><img alt="The Icon menu of edge-rtr: Default (Server), Server, Desktop, Laptop and more built-in icons, with a check mark on Router." src="../../../images/builder/icon-menu.png" width="352"></a></p>
+<p><code>Icon</code> opens the list of built-in icons. <code>Default</code>, at the start of the list,
+is the icon a node gets when it has no icon of its own (an icon drawing has
+no <code>Default</code>). <code>Custom icon…</code>, at the end, opens the <code>Custom icons</code> dialog
+(see <a href="../icons/#custom-icons">Custom icons</a>).</p>
+<h3 id="fields-you-cannot-change">Fields You Cannot Change<a class="headerlink" href="#fields-you-cannot-change" title="Permanent link">¶</a></h3>
+<ul>
+<li>A device from an included topology is read only, but you can still move
+  it. <code>Combine into a new draft</code> makes a copy of the diagram in which the
+  included devices are its own (see
+  <a href="../scenarios/#making-included-devices-editable">Making included devices editable</a>).</li>
+<li>You can't rename a network that an included device is on.</li>
+<li>A published diagram is read only (see
+  <a href="../drafts/#published-diagrams">Published diagrams</a>).</li>
+</ul>
+<h3 id="node-editor">Node Editor<a class="headerlink" href="#node-editor" title="Permanent link">¶</a></h3>
+<p>Besides double-clicking a node or clicking <code>Open Node Editor</code>, you can open
+the Node Editor by selecting or focusing a node and pressing
+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>
+(<kbd>⌥</kbd>+<kbd>⇧</kbd>+<kbd>E</kbd> on macOS), or with <code>Open Node Editor</code>
+in the command palette.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../images/builder/node-editor.png" data-desc-position="bottom"><img alt="The Node Editor of plc-01: Search fields, Expand all and Collapse all, the table of contents, and the fields in columns." src="../../../images/builder/node-editor.png"></a></p>
+<p>Before the Node Editor opens, the Inspector applies its unapplied changes.
+If one of them has an error, the Node Editor doesn't open. <code>Edit layers…</code>
+opens the <a href="#layers-editor">layers editor</a> on top of the Node Editor, which
+keeps your changes.</p>
+<p>The changes that take effect at once in the Inspector do so here too
+(<a href="#fields-that-take-effect-at-once">Fields That Take Effect at Once</a>,
+<code>Layer</code>, <code>Connection points</code> and <code>Move</code>). <code>Cancel</code> doesn't discard those, so
+use <code>Undo</code>. When you leave or reload the draft, Builder applies and saves the
+unapplied changes of the Node Editor. In a published diagram, the Node
+Editor is read only.</p>
+<h4 id="sections-and-the-table-of-contents">Sections and the Table of Contents<a class="headerlink" href="#sections-and-the-table-of-contents" title="Permanent link">¶</a></h4>
+<p>For a device, the Node Editor has <code>Expand all</code>, <code>Collapse all</code> and a table
+of contents, which also lists <code>Checks</code> when the node has issues and marks an
+entry with a field error with a cross. In a narrow window, click
+<code>Table of contents</code> to show it above the fields.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../images/builder/node-editor-collapsed.png" data-desc-position="bottom"><img alt="The Node Editor of edge-rtr after Collapse all: the full table of contents at the left, and the General, Hardware and Network sections collapsed." src="../../../images/builder/node-editor-collapsed.png"></a></p>
+<h4 id="searching-the-fields">Searching the Fields<a class="headerlink" href="#searching-the-fields" title="Permanent link">¶</a></h4>
+<p><code>Search fields</code> ignores letter case and field values. Part of a path also
+matches, for example <code>interfaces.vlan</code>, and with two or more words, each word
+must match. A section, list or entry whose name matches shows all its
+fields.</p>
+<p><kbd>Esc</kbd> in the box empties it. When the box is already empty,
+<kbd>Esc</kbd> closes the Node Editor. When <code>Apply</code> stops because of errors,
+the search empties, and the sections stay expanded so you can see the
+fields with errors.</p>
+<h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">¶</a></h2>
+<p><code>Builder settings</code> also opens from the drafts page.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Appearance</td>
+<td><code>Theme</code></td>
+<td><code>System</code></td>
+<td><code>System</code>, <code>Light</code> or <code>Dark</code> (see <a href="#themes">Themes</a>).</td>
+</tr>
+<tr>
+<td>Appearance</td>
+<td><code>Reduce motion</code></td>
+<td>Off</td>
+<td>The canvas pans and zooms at once, and nothing animates. Motion is also reduced when your device asks for it.</td>
+</tr>
+<tr>
+<td>Canvas</td>
+<td><code>Default layout</code></td>
+<td><code>ELK layered</code></td>
+<td>The layout for a draft whose layout menu says <code>Default</code> (see <a href="../diagrams/#layouts">Layouts</a>). The draft then keeps that layout.</td>
+</tr>
+<tr>
+<td>Canvas</td>
+<td><code>Show the minimap</code></td>
+<td>On</td>
+<td>Shows the minimap when a diagram opens.</td>
+</tr>
+<tr>
+<td>Canvas</td>
+<td><code>Show node icons</code></td>
+<td>On</td>
+<td>Shows the icons of devices, switches and groups on the canvas and in PNG, SVG and draw.io downloads.</td>
+</tr>
+<tr>
+<td>Canvas</td>
+<td><code>Show node descriptions</code></td>
+<td>On</td>
+<td>Shows the descriptions of devices and groups on the canvas and in PNG, SVG and draw.io downloads.</td>
+</tr>
+<tr>
+<td>Canvas</td>
+<td><code>Show connections</code></td>
+<td>On</td>
+<td>See <a href="../diagrams/#hiding-connections">Hiding connections</a>.</td>
+</tr>
+<tr>
+<td>Canvas</td>
+<td><code>Node icon size</code></td>
+<td><code>Off</code></td>
+<td><code>Small</code>, <code>Medium</code> or <code>Large</code> replaces the diagram's icon sizes on your canvas and in your PNG, SVG and draw.io downloads. Other users see the diagram's sizes.</td>
+</tr>
+<tr>
+<td>Canvas</td>
+<td><code>Show coordinates</code></td>
+<td>Off</td>
+<td>See <a href="#canvas">Canvas</a>.</td>
+</tr>
+<tr>
+<td>Canvas</td>
+<td><code>Zoom when a diagram opens</code></td>
+<td><code>100%</code></td>
+<td><code>100%</code>, <code>Fit the whole diagram in view</code>, or <code>Custom</code> with a percentage from 20 to 200, rounded to a multiple of 5. <code>Reset view</code> uses this zoom too.</td>
+</tr>
+<tr>
+<td>Editing</td>
+<td><code>Snap to grid</code></td>
+<td>Off</td>
+<td>Nodes and the points of lines go to the diagram's grid.</td>
+</tr>
+<tr>
+<td>Editing</td>
+<td><code>Assign addresses on connect</code></td>
+<td>On</td>
+<td>A static interface with no address gets the next free address of the subnet when you connect, paste or duplicate it.</td>
+</tr>
+<tr>
+<td>Keyboard</td>
+<td><code>Single-key shortcuts</code></td>
+<td>On</td>
+<td>See <a href="../palette-and-shortcuts/#single-key-shortcuts">Single-key shortcuts</a>.</td>
+</tr>
+<tr>
+<td>Keyboard</td>
+<td><code>Change keyboard shortcuts</code></td>
+<td></td>
+<td>See <a href="../palette-and-shortcuts/#customizing-shortcuts">Customizing shortcuts</a>.</td>
+</tr>
+<tr>
+<td>Layers</td>
+<td><code>Edit layers…</code></td>
+<td></td>
+<td>In the editor, opens the <a href="#layers-editor">layers editor</a>. On the drafts page, shows the <code>Layers</code> tab.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>Clean up…</code></td>
+<td></td>
+<td>See <a href="../administration/#cleaning-up-storage">Cleaning up storage</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>The command palette has commands of the same names for <code>Show node icons</code>,
+<code>Show node descriptions</code>, <code>Show connections</code>, <code>Node icon size</code> and
+<code>Snap to grid</code>. <code>Reset to defaults</code> resets every setting, but not the layers
+of a diagram, the default layer set or your shortcut keys.</p>
+<p><code>Clean up…</code> shows what it would delete and asks before it deletes. It saves
+the open draft first, and deletes nothing if that save fails, or if a draft
+it would delete has changes on this device that the server doesn't have.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If <code>Clean up…</code> deletes the open draft, Builder doesn't save your next
+change. To keep a copy, click <code>Download</code> first.</p>
+</div>
+<h2 id="layers-editor">Layers Editor<a class="headerlink" href="#layers-editor" title="Permanent link">¶</a></h2>
+<p>The layers editor, <code>Layers of this diagram</code>, changes the layers of the open
+diagram. Open it with <code>Edit layers…</code> in the Inspector (with nothing
+selected, or beside the <code>Layer</code> of a device or a switch), in the Node Editor,
+in <code>Builder settings</code>, or in the command palette.</p>
+<p>Each change is one <code>Undo</code> step. A diagram with the placeholder layers saves
+them with your first change. In a published diagram, the layers editor is
+read only. For its parts, see <a href="../layers/#editing-the-layers">Editing the layers</a>.</p>
+<h2 id="focus-mode">Focus Mode<a class="headerlink" href="#focus-mode" title="Permanent link">¶</a></h2>
+<p>To start or end focus mode, click <code>Focus mode</code> in the header, or press
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>
+(<kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>F</kbd> on macOS).</p>
+<p>Focus mode also asks the browser for full screen. If the browser refuses,
+focus mode fills only the window. If you leave full screen from the browser,
+focus mode stays on. Focus mode stays on between the drafts page and the
+editor, and ends when you use its button or keys, or leave Builder.</p>
+<h2 id="themes">Themes<a class="headerlink" href="#themes" title="Permanent link">¶</a></h2>
+<p><code>System</code> follows the light or dark appearance of your device. Each click of
+the theme button picks the next theme. On a device with a light appearance,
+the order is System, Dark, Light; on a dark one, it's System, Light, Dark.
+<code>Theme</code> in <a href="#settings">Settings</a> sets the same choice.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../images/builder/editor-light.png" data-desc-position="bottom"><img alt="The Builder editor in the light theme with the Riverside Water diagram." src="../../../images/builder/editor-light.png"></a></p>
+<p>The theme changes only Builder, not the rest of phēnix. PNG and SVG
+downloads use the background of the theme in use, but a draw.io download
+always has the colors of the light theme.</p>
+<h2 id="accessibility">Accessibility<a class="headerlink" href="#accessibility" title="Permanent link">¶</a></h2>
+<p>For keyboard and screen reader use of Builder, see
+<a href="../../../accessibility/#builder">Accessibility</a>.</p>
+<h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../../diagrams/">Diagrams</a>: add, connect, group and lay out nodes.</li>
+<li><a href="../layers/">Layers: Details</a>: layer rules and layer sets.</li>
+<li><a href="../drafts/">Drafts: Details</a>: saving, snapshots and Draft History.</li>
+<li><a href="../../reference/">Reference</a>: shortcuts, limits and codes in tables.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        
+
+<footer class="md-footer">
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        powered by
+        <a href="https://www.mkdocs.org">MkDocs</a>
+        and
+        <a href="https://squidfunk.github.io/mkdocs-material/">
+          Material for MkDocs</a>
+      </div>
+
+      <!-- Social links -->
+      
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/sandialabs/sceptre-phenix" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="/swagger.html" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M195.1 9.5c3-14.8 16.1-25.5 31.3-25.5h59.8c15.2 0 28.3 10.7 31.3 25.5l14.5 70c14.1 6 27.3 13.7 39.3 22.8l67.8-22.5c14.4-4.8 30.2 1.2 37.8 14.4l29.9 51.8c7.6 13.2 4.9 29.8-6.5 39.9L447 233.3c.9 7.4 1.3 15 1.3 22.7s-.5 15.3-1.3 22.7l53.4 47.5c11.4 10.1 14 26.8 6.5 39.9L477 417.9c-7.6 13.1-23.4 19.2-37.8 14.4l-67.8-22.5c-12.1 9.1-25.3 16.7-39.3 22.8l-14.4 69.9c-3.1 14.9-16.2 25.5-31.3 25.5h-59.8c-15.2 0-28.3-10.7-31.3-25.5l-14.4-69.9c-14.1-6-27.2-13.7-39.3-22.8l-68.1 22.5c-14.4 4.8-30.2-1.2-37.8-14.4L5.8 366.1c-7.6-13.2-4.9-29.8 6.5-39.9l53.4-47.5c-.9-7.4-1.3-15-1.3-22.7s.5-15.3 1.3-22.7l-53.4-47.5C.9 175.7-1.7 159 5.8 145.9l29.9-51.8c7.6-13.2 23.4-19.2 37.8-14.4l67.8 22.5c12.1-9.1 25.3-16.7 39.3-22.8zM256.3 336a80 80 0 1 0-.6-160 80 80 0 1 0 .6 160"></path></svg>
+    </a>
+  
+</div>
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
