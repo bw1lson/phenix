@@ -2,12 +2,17 @@ package app
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"os"
 	"strings"
 
 	"phenix/tmpl"
 	"phenix/types"
+	"phenix/util/notes"
+	"phenix/util/plog"
+
 	ifaces "phenix/types/interfaces"
 )
 
@@ -30,9 +35,14 @@ func (Serial) Configure(ctx context.Context, exp *types.Experiment) error {
 			continue
 		}
 
-		// We only care about configuring serial interfaces on Linux VMs.
 		// TODO: handle rhel and centos OS types.
-		if node.Hardware().OSType() != osLinux {
+		switch node.Hardware().OSType() {
+		case osLinux:
+		case osWindows:
+			configureWindowsSerial(exp, node)
+
+			continue
+		default:
 			continue
 		}
 
@@ -79,9 +89,16 @@ func (Serial) PreStart(ctx context.Context, exp *types.Experiment) error {
 			continue
 		}
 
-		// We only care about configuring serial interfaces on Linux VMs.
 		// TODO: handle rhel and centos OS types.
-		if node.Hardware().OSType() != osLinux {
+		switch node.Hardware().OSType() {
+		case osLinux:
+		case osWindows:
+			if err := preStartWindowsSerial(ctx, exp, node); err != nil {
+				return err
+			}
+
+			continue
+		default:
 			continue
 		}
 
@@ -143,5 +160,137 @@ func (Serial) Running(ctx context.Context, exp *types.Experiment) error {
 }
 
 func (Serial) Cleanup(ctx context.Context, exp *types.Experiment) error {
+	return nil
+}
+
+// A Windows VM gets two 16550 UARTs joined back to back by a unix socket
+// inside its own QEMU process: the application opens COM2 and
+// serial-bridge.ps1 forwards COM3 to the multicast bus. COM1 hangs Windows 7
+// at boot, and COM4 shares irq 3 with COM2, so neither is used.
+const (
+	windowsSerialBridgeCOM   = "COM3"
+	windowsSerialAppArgs     = "-device isa-serial,chardev=phxser0a,index=1,iobase=0x2f8,irq=3"
+	windowsSerialBridgeArgs  = "-device isa-serial,chardev=phxser0b,index=2,iobase=0x3e8,irq=4"
+	windowsSerialArgID       = "phxser"
+	windowsSerialLauncherDst = "/phenix/startup/30-serial.ps1"
+	windowsSerialBridgeAsset = "serial-bridge.ps1"
+	windowsSerialBridgeDst   = "/phenix/" + windowsSerialBridgeAsset
+	qemuAppendKey            = "qemu-append"
+)
+
+// windowsSerialPort is the data of serial_windows.tmpl.
+type windowsSerialPort struct {
+	Iface     ifaces.NodeNetworkInterface
+	BridgeCOM string
+}
+
+// firstSerialInterface returns the first serial interface of node, or nil.
+func firstSerialInterface(node ifaces.NodeSpec) ifaces.NodeNetworkInterface {
+	for _, iface := range node.Network().Interfaces() {
+		if iface.Type() == appNameSerial {
+			return iface
+		}
+	}
+
+	return nil
+}
+
+// windowsSerialSocket returns the host-local unix socket path that joins the
+// two UARTs of a Windows VM. It is generated from a hash of the experiment and
+// VM names, so it is unique per VM, short enough for a unix socket, and has no
+// character that could break the QEMU or minimega argument.
+func windowsSerialSocket(exp, vm string) string {
+	sum := sha256.Sum256([]byte(exp + "\x00" + vm))
+
+	return "/tmp/phenix-serial-" + hex.EncodeToString(sum[:8]) + ".sock"
+}
+
+// windowsSerialQEMUArgs returns the QEMU arguments of the two joined UARTs,
+// separated by single spaces.
+func windowsSerialQEMUArgs(socket string) string {
+	return strings.Join([]string{
+		"-chardev socket,id=phxser0a,path=" + socket + ",server=on,wait=off",
+		windowsSerialAppArgs,
+		"-chardev socket,id=phxser0b,path=" + socket + ",reconnect=1",
+		windowsSerialBridgeArgs,
+	}, " ")
+}
+
+// withoutWindowsSerialArgs removes the arguments an earlier configure added
+// from a qemu-append value, keeping the user's own arguments.
+func withoutWindowsSerialArgs(value string) []string {
+	fields := strings.Fields(value)
+	kept := make([]string, 0, len(fields))
+
+	for i := 0; i < len(fields); i++ {
+		if (fields[i] == "-chardev" || fields[i] == "-device") && i+1 < len(fields) &&
+			strings.Contains(fields[i+1], windowsSerialArgID) {
+			i++
+
+			continue
+		}
+
+		kept = append(kept, fields[i])
+	}
+
+	return kept
+}
+
+// configureWindowsSerial adds the UARTs and the injects of the first serial
+// interface of a Windows node.
+func configureWindowsSerial(exp *types.Experiment, node ifaces.NodeSpec) {
+	iface := firstSerialInterface(node)
+	if iface == nil || startupC2DeliveryEnabled(node) {
+		return
+	}
+
+	args := withoutWindowsSerialArgs(node.Advanced()[qemuAppendKey])
+	args = append(args, windowsSerialQEMUArgs(windowsSerialSocket(exp.Metadata.Name, node.General().Hostname())))
+	node.AddAdvanced(qemuAppendKey, strings.Join(args, " "))
+
+	startupDir := exp.Spec.BaseDir() + "/startup"
+
+	node.AddInject(startupDir+"/"+node.General().Hostname()+"-serial.ps1", windowsSerialLauncherDst, "0755", "")
+	node.AddInject(startupDir+"/"+windowsSerialBridgeAsset, windowsSerialBridgeDst, "0755", "")
+}
+
+// preStartWindowsSerial writes the launcher and the bridge of a Windows node.
+// The launcher runs from the startup app's wrapper, which C2 delivery does not
+// inject, so a node with C2 delivery is skipped with a warning.
+func preStartWindowsSerial(ctx context.Context, exp *types.Experiment, node ifaces.NodeSpec) error {
+	iface := firstSerialInterface(node)
+	if iface == nil {
+		return nil
+	}
+
+	host := node.General().Hostname()
+
+	if startupC2DeliveryEnabled(node) {
+		plog.Warn(plog.TypeSystem, "skipping Windows serial setup: startup scripts are delivered by C2", "node", host)
+		notes.AddWarnings(ctx, false, fmt.Errorf(
+			"node %q: serial interface %q is not configured, because phenix supports Windows serial interfaces "+
+				"only when startup scripts are injected, not delivered by C2", host, iface.Name(),
+		))
+
+		return nil
+	}
+
+	startupDir := exp.Spec.BaseDir() + "/startup"
+
+	if err := os.MkdirAll(startupDir, 0o750); err != nil {
+		return fmt.Errorf("creating experiment startup directory path: %w", err)
+	}
+
+	port := windowsSerialPort{Iface: iface, BridgeCOM: windowsSerialBridgeCOM}
+
+	err := tmpl.CreateFileFromTemplate("serial_windows.tmpl", port, startupDir+"/"+host+"-serial.ps1")
+	if err != nil {
+		return fmt.Errorf("generating Windows serial script for node %s: %w", host, err)
+	}
+
+	if err := tmpl.RestoreAsset(startupDir, windowsSerialBridgeAsset); err != nil {
+		return fmt.Errorf("restoring %s: %w", windowsSerialBridgeAsset, err)
+	}
+
 	return nil
 }

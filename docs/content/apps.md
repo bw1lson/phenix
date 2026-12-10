@@ -413,9 +413,9 @@ spec:
 
 ### serial App
 
-The `serial` app configures the serial interfaces of Linux VMs. It needs no
-scenario configuration: it reads the network interfaces of type `serial` from
-the [topology](configuration.md#topology) (see the
+The `serial` app configures the serial interfaces of Linux and Windows VMs. It
+needs no scenario configuration: it reads the network interfaces of type
+`serial` from the [topology](configuration.md#topology) (see the
 [Interface Schema](schema.md#interface-schema) for their settings).
 
 For each VM with an `os_type` of `linux` and at least one serial interface, the
@@ -462,6 +462,51 @@ spec:
 With this interface, `/dev/ttyS0` in the VM is a 9600 baud serial port. Its
 traffic reaches the other VMs that have a serial interface in the same subnet
 (`10.0.0.0/24`) with UDP port 8989.
+
+#### Windows VMs
+
+A VM with an `os_type` of `windows` joins the same bus with the same interface
+settings. The app adds two serial ports to the VM through `qemu-append`, joined
+inside its QEMU process: the application opens `COM2`, and a PowerShell bridge
+on `COM3` sends the traffic over UDP multicast from the interface address.
+Linux VMs need no change.
+
+The app injects the bridge at `/phenix/serial-bridge.ps1` and a launcher at
+`/phenix/startup/30-serial.ps1`, which the `startup` app's task runs at each
+boot. The launcher opens the `udp_port` in the Windows firewall. The bridge
+logs to `C:\phenix\serial-COM3.log`.
+
+* Only the first serial interface of a Windows VM is configured, always as
+  `COM2`; set `device: COM2`. COM1 and COM4 are not used.
+* The guest needs Windows 7 SP1 or later. The startup scripts must be
+  injected: a Windows VM whose startup scripts are
+  [delivered by C2](#c2-startup-script-delivery) gets no serial setup, and the
+  app warns.
+* Arguments in the VM's own `qemu-append` are kept. Do not define other
+  serial ports there.
+
+```yaml title="serial interface on Windows"
+spec:
+  nodes:
+    - type: VirtualMachine
+      general:
+        hostname: hmi-win
+      hardware:
+        os_type: windows
+        drives:
+          - image: win7.qc2
+      network:
+        interfaces:
+          - name: S0
+            vlan: SERIAL
+            address: 10.0.0.2
+            mask: 24
+            proto: static
+            type: serial
+            udp_port: 8989
+            baud_rate: 9600
+            device: COM2
+```
 
 ### vrouter App
 

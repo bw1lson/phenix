@@ -1,0 +1,15 @@
+# Started by the phenix startup task at each boot. The bridge runs in the
+# background, so the startup wrapper can go on to the next script.
+Get-WmiObject Win32_Process -Filter "Name='powershell.exe'" |
+  Where-Object { $_.CommandLine -like '*serial-bridge.ps1*{{ .BridgeCOM }}*' } |
+  ForEach-Object { $_.Terminate() | Out-Null }
+
+netsh advfirewall firewall delete rule name="phenix-serial-{{ .Iface.UDPPort }}" | Out-Null
+netsh advfirewall firewall add rule name="phenix-serial-{{ .Iface.UDPPort }}" dir=in action=allow protocol=UDP localport={{ .Iface.UDPPort }} | Out-Null
+
+Start-Process powershell.exe -WindowStyle Hidden -ArgumentList @(
+  '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\phenix\serial-bridge.ps1',
+  '-Com', '{{ .BridgeCOM }}', '-Baud', '{{ .Iface.BaudRate }}',
+  '-Addr', '{{ .Iface.Address }}', '-Mask', '{{ .Iface.NetworkMask }}',
+  '-Port', '{{ .Iface.UDPPort }}'
+)
