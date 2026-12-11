@@ -101,7 +101,23 @@ Do {
         Write-Host "Timeout waiting for IP-enabled network adapters"  
         exit 1  
     }  
-} While ($wmi -eq $null -or @($wmi).Count -lt {{ $length }})  
+} While ($wmi -eq $null -or @($wmi).Count -lt {{ $length }})
+
+{{ if gt $length 1 }}
+# Order the adapters by PCI location, which follows the topology's interface
+# order. Description follows the order Windows installed them, which does not.
+function Phenix-PciLocation($config) {
+    $adapter = gwmi Win32_NetworkAdapter -Filter "Index = $($config.Index)"
+    $id = $adapter.PNPDeviceID -replace '\\', '\\'
+    $loc = (gwmi Win32_PnPSignedDriver -Filter "DeviceID = '$id'").Location
+    if ($loc -match 'PCI bus (\d+), device (\d+), function (\d+)') {
+        return [int]$matches[1] * 65536 + [int]$matches[2] * 256 + [int]$matches[3]
+    }
+    return [int]::MaxValue
+}
+
+$wmi = $wmi | sort -Property @{Expression = { Phenix-PciLocation $_ }}, Description
+{{ end }}
 
 {{ range $idx, $iface := .Node.Network.Interfaces }}
     {{ if and (eq $iface.Proto "static") (not $iface.QinQ) }}
