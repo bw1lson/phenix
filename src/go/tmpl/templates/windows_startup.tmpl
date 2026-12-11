@@ -158,16 +158,20 @@ Set-DnsClientServerAddress -InterfaceIndex $adapters[0].ifIndex -ServerAddresses
 echo 'Done configuring network interfaces'
 Start-Sleep -s 5
 
+{{ if .Metadata.domain_controller }}
+# Checked before the hostname: after the join, Windows can report the hostname
+# in another case, and the rename below would then reboot at every boot.
+if (Phenix-StartupStatusIs('joined-domain')) {
+    echo 'Startup script complete!'
+    Phenix-SetStartupStatus('done')
+    exit
+}
+{{ end }}
+
 # FIX: -c needed to ensure case-sensitive comparison of hostnames
 $host_name = hostname
 if ({{ if .SetHostname }}$host_name -ceq "{{ .Node.General.Hostname }}"{{ else }}$true{{ end }}) {
 {{ if .Metadata.domain_controller }}
-    if (Phenix-StartupStatusIs('joined-domain')) {
-        echo 'Startup script complete!'
-        Phenix-SetStartupStatus('done')
-        exit
-    }
-
     $domain = "{{ index .Metadata "domain_controller" "domain" }}"
     $username = "{{ index .Metadata "domain_controller" "username" }}"
     $password = "{{ index .Metadata "domain_controller" "password" }}" | ConvertTo-SecureString -AsPlainText -Force
