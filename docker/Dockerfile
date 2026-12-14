@@ -245,8 +245,11 @@ RUN python3 -m pip install --break-system-packages --no-cache-dir /tmp/minimega
 # Allow installing from a fork of sceptre-phenix-apps that could
 # exist on GitHub or elsewhere.
 # We can specify one APPS_REPO and APPS_BRANCH for both Go and Python
-ARG APPS_REPO=github.com/sandialabs/sceptre-phenix-apps
-ARG APPS_BRANCH=main
+#ARG APPS_REPO=github.com/sandialabs/sceptre-phenix-apps
+#ARG APPS_BRANCH=main
+APPS_REPO=github.com/bw1lson/sceptre-phenix-apps
+APPS_BRANCH=feat-otsim-serial-config
+
 # Or the user can override Go and Python apps repos/branches separately
 ARG PY_APPS_REPO=${APPS_REPO}
 ARG PY_APPS_BRANCH=${APPS_BRANCH}
