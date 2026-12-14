@@ -121,16 +121,18 @@ jobs:
         # The apps head as a build arg rebuilds the cached apps layers when it changes.
         id: refs
         env:
-          APPS_REPO: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.repo || 'sandialabs/sceptre-phenix-apps' }}
+          APPS_REPO: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.repo || 'bw1lson/sceptre-phenix-apps' }}
+          APPS_BRANCH: feat-otsim-serial-config
         run: |
-          apps_ref=$(git ls-remote "https://github.com/${APPS_REPO}.git" refs/heads/main | cut -f1)
+          apps_ref=$(git ls-remote "https://github.com/${APPS_REPO}.git" "refs/heads/${APPS_BRANCH}" | cut -f1)
           if [[ -z "$apps_ref" ]]; then
-            echo "::error::could not resolve the main branch of ${APPS_REPO}"
+            echo "::error::could not resolve the ${APPS_BRANCH} branch of ${APPS_REPO}"
             exit 1
           fi
           {
             echo "sha=$(git rev-parse --short HEAD)"
             echo "apps-repo=${APPS_REPO}"
+            echo "apps-branch=${APPS_BRANCH}"
             echo "apps-ref=${apps_ref}"
             echo "image=ghcr.io/${GITHUB_REPOSITORY,,}/phenix"
           } >> "$GITHUB_OUTPUT"
@@ -171,7 +173,7 @@ jobs:
             PHENIX_TAG=${{ env.RELEASE_TAG || steps.meta.outputs.version }}
             PHENIX_REPO=${{ github.event.pull_request.head.repo.full_name || github.repository }}
             APPS_REPO=github.com/${{ steps.refs.outputs.apps-repo }}
-            APPS_BRANCH=main
+            APPS_BRANCH=${{ steps.refs.outputs.apps-branch }}
             APPS_REF=${{ steps.refs.outputs.apps-ref }}
           load: ${{ env.PUSH != 'true' }}
           tags: ${{ env.PUSH != 'true' && steps.meta.outputs.tags || '' }}
