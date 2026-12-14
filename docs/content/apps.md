@@ -483,7 +483,12 @@ logs to `C:\phenix\serial-COM3.log`.
   [delivered by C2](#c2-startup-script-delivery) gets no serial setup, and the
   app warns.
 * Arguments in the VM's own `qemu-append` are kept. Do not define other
-  serial ports there.
+  serial ports there (`-serial` or `isa-serial`) or with `serial-ports`: they
+  can take the same I/O ports, and the app warns when it finds them.
+* On a Windows VM with a serial interface and more than one interface, the
+  `startup` app assigns addresses to the adapters in PCI order, which follows
+  the topology's interface order. If it cannot read the PCI location of every
+  adapter, it keeps the order of other Windows VMs, by adapter description.
 
 ```yaml title="serial interface on Windows"
 spec:

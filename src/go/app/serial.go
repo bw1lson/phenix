@@ -176,6 +176,7 @@ const (
 	windowsSerialBridgeAsset = "serial-bridge.ps1"
 	windowsSerialBridgeDst   = "/phenix/" + windowsSerialBridgeAsset
 	qemuAppendKey            = "qemu-append"
+	serialPortsKey           = "serial-ports"
 )
 
 // windowsSerialPort is the data of serial_windows.tmpl.
@@ -236,9 +237,66 @@ func withoutWindowsSerialArgs(value string) []string {
 	return kept
 }
 
+// windowsSerialConflicts returns the advanced settings of node that add serial
+// ports of their own, which can take the I/O ports of the serial app's UARTs:
+// a serial-ports value, or -serial or isa-serial arguments in qemu-append.
+func windowsSerialConflicts(node ifaces.NodeSpec) []string {
+	var conflicts []string
+
+	advanced := node.Advanced()
+
+	if v := strings.TrimSpace(advanced[serialPortsKey]); v != "" && v != "0" {
+		conflicts = append(conflicts, serialPortsKey+": "+v)
+	}
+
+	for _, field := range withoutWindowsSerialArgs(advanced[qemuAppendKey]) {
+		if field == "-serial" || strings.Contains(field, "isa-serial") {
+			conflicts = append(conflicts, qemuAppendKey+": "+field)
+		}
+	}
+
+	return conflicts
+}
+
+// removeWindowsSerialConfig removes the UART arguments and the injects that
+// configureWindowsSerial adds. A qemu-append value with none of the arguments
+// is left as it is, and one with nothing else is removed.
+func removeWindowsSerialConfig(node ifaces.NodeSpec) {
+	advanced := node.Advanced()
+
+	if value, ok := advanced[qemuAppendKey]; ok {
+		kept := withoutWindowsSerialArgs(value)
+
+		switch {
+		case len(kept) == len(strings.Fields(value)):
+		case len(kept) == 0:
+			rest := make(map[string]string, len(advanced))
+
+			for k, v := range advanced {
+				if k != qemuAppendKey {
+					rest[k] = v
+				}
+			}
+
+			node.SetAdvanced(rest)
+		default:
+			node.AddAdvanced(qemuAppendKey, strings.Join(kept, " "))
+		}
+	}
+
+	removeInjectionDestinations(node, map[string]struct{}{
+		windowsSerialLauncherDst: {},
+		windowsSerialBridgeDst:   {},
+	})
+}
+
 // configureWindowsSerial adds the UARTs and the injects of the first serial
 // interface of a Windows node.
 func configureWindowsSerial(exp *types.Experiment, node ifaces.NodeSpec) {
+	// Remove what an earlier configure added first, so a node that no longer
+	// has a serial interface, or now uses C2 delivery, keeps none of it.
+	removeWindowsSerialConfig(node)
+
 	iface := firstSerialInterface(node)
 	if iface == nil || startupC2DeliveryEnabled(node) {
 		return
@@ -273,6 +331,15 @@ func preStartWindowsSerial(ctx context.Context, exp *types.Experiment, node ifac
 		))
 
 		return nil
+	}
+
+	if conflicts := windowsSerialConflicts(node); len(conflicts) > 0 {
+		plog.Warn(plog.TypeSystem, "Windows serial interface may conflict with other serial ports",
+			"node", host, "settings", conflicts)
+		notes.AddWarnings(ctx, false, fmt.Errorf(
+			"node %q: serial interface %q may conflict with serial ports set in the advanced settings (%s); "+
+				"remove them and use the serial interface only", host, iface.Name(), strings.Join(conflicts, ", "),
+		))
 	}
 
 	startupDir := exp.Spec.BaseDir() + "/startup"

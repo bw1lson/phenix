@@ -103,20 +103,53 @@ Do {
     }  
 } While ($wmi -eq $null -or @($wmi).Count -lt {{ $length }})
 
-{{ if gt $length 1 }}
+{{ $serial := false }}
+{{ range .Node.Network.Interfaces }}{{ if eq .Type "serial" }}{{ $serial = true }}{{ end }}{{ end }}
+{{ if and (gt $length 1) $serial }}
 # Order the adapters by PCI location, which follows the topology's interface
 # order. Description follows the order Windows installed them, which does not.
+# Only nodes with a serial interface are reordered; others keep the Description
+# order. If any adapter has no PCI location, the Description order is kept.
 function Phenix-PciLocation($config) {
-    $adapter = gwmi Win32_NetworkAdapter -Filter "Index = $($config.Index)"
-    $id = $adapter.PNPDeviceID -replace '\\', '\\'
-    $loc = (gwmi Win32_PnPSignedDriver -Filter "DeviceID = '$id'").Location
-    if ($loc -match 'PCI bus (\d+), device (\d+), function (\d+)') {
-        return [int]$matches[1] * 65536 + [int]$matches[2] * 256 + [int]$matches[3]
+    $adapter = gwmi Win32_NetworkAdapter -Filter "Index = $($config.Index)" | Select -First 1
+    if ($adapter -eq $null -or -Not $adapter.PNPDeviceID) {
+        return $null
     }
-    return [int]::MaxValue
+    $id = $adapter.PNPDeviceID -replace '\\', '\\'
+    $driver = gwmi Win32_PnPSignedDriver -Filter "DeviceID = '$id'" | Select -First 1
+    if ($driver -eq $null) {
+        return $null
+    }
+    $m = [regex]::Match([string]$driver.Location, 'PCI bus (\d+), device (\d+), function (\d+)')
+    if (-Not $m.Success) {
+        return $null
+    }
+    return [int]$m.Groups[1].Value * 65536 + [int]$m.Groups[2].Value * 256 + [int]$m.Groups[3].Value
 }
 
-$wmi = $wmi | sort -Property @{Expression = { Phenix-PciLocation $_ }}, Description
+$locations = @{}
+$resolved = $false
+$retryCount = 0
+Do {
+    $locations.Clear()
+    foreach ($config in @($wmi)) {
+        $loc = Phenix-PciLocation $config
+        if ($loc -ne $null) {
+            $locations[[int]$config.Index] = $loc
+        }
+    }
+    $resolved = $locations.Count -eq @($wmi).Count
+    if (-Not $resolved) {
+        Start-Sleep -Milliseconds 1000
+    }
+    $retryCount++
+} While (-Not $resolved -and $retryCount -lt 10)
+
+if ($resolved) {
+    $wmi = $wmi | sort -Property @{Expression = { $locations[[int]$_.Index] }}, Description
+} else {
+    Write-Host 'Could not read the PCI location of every network adapter; keeping the Description order'
+}
 {{ end }}
 
 {{ range $idx, $iface := .Node.Network.Interfaces }}
