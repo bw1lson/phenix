@@ -106,8 +106,8 @@ running experiment. An experiment that fails does not stop the others, and the
 command ends with an error that lists each failure.
 
 While `phenix exp start` runs, the Experiments page of the web UI shows the
-experiment as `starting` after a page refresh. phēnix refuses a second start of
-the experiment until the first start ends.
+experiment as `starting` after a page refresh. phēnix refuses a second start,
+and a stop, of the experiment until the first start ends.
 
 The web UI also shows how far a start or a stop is: the phase, the step and the
 percent that is done. While `phenix exp stop` runs, the page shows the
@@ -447,6 +447,7 @@ Where `<lifecycle>` is one of the following stages, or its shorthand:
 
 * `configure` (or `config`)
 * `pre-start` (or `pre`)
+* `post-launch` (or `launch`)
 * `post-start` (or `post`)
 * `running` (or `run`)
 * `cleanup` (or `clean`)

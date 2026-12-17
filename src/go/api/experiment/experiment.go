@@ -876,7 +876,7 @@ func Start(ctx context.Context, opts ...StartOption) (err error) {
 		}
 
 		timer.begin("vm-start")
-		rep.begin(PhaseStartVMs, startVMSteps(exp, background), "vm-start")
+		rep.begin(PhaseStartVMs, startVMSteps(exp), "vm-start")
 
 		// A failed launch, also as a warning, sends no vm start.
 		if launchErr == nil {
@@ -919,6 +919,19 @@ func Start(ctx context.Context, opts ...StartOption) (err error) {
 		exp.Status.SetVLANs(vlans)
 	}
 
+	// Like the GRE bridge, the post-launch apps run once minimega has made the
+	// experiment bridge, placed the VMs on hosts and given the VLANs their IDs,
+	// and before the wait for the delayed VMs, which can depend on their work.
+	timer.begin("post-launch-apps")
+
+	launchSteps, postLaunch := postLaunchSteps(exp, o.dryrun, background)
+	rep.begin(PhasePostLaunchApps, launchSteps, firstApp(postLaunch))
+
+	err = app.ApplyApps(ctx, exp, app.Stage(app.ActionPostLaunch), app.DryRun(o.dryrun), rep.appSteps(0))
+	if err != nil {
+		return fmt.Errorf("applying apps to experiment: %w", err)
+	}
+
 	now := time.Now()
 	start := now.Format(time.RFC3339)
 
@@ -957,7 +970,7 @@ func Start(ctx context.Context, opts ...StartOption) (err error) {
 	timer.begin("record")
 
 	if background && !o.dryrun {
-		rep.step(startVMSteps(exp, true)-1, "record", false)
+		rep.step(len(postLaunch), "record", false)
 	}
 
 	c.Spec = structs.MapDefaultCase(exp.Spec, structs.CASESNAKE)
@@ -1142,6 +1155,11 @@ func Stop(ctx context.Context, name string, opts ...StopOption) error {
 	}
 
 	if !exp.Running() {
+		// the start time is stored only when the start ends, so a start in progress reads as stopped
+		if m := exp.Status.Starting(); StartMarkerLive(m) {
+			return &StartingError{Name: name, Marker: m}
+		}
+
 		return ErrStopNotRunning
 	}
 
